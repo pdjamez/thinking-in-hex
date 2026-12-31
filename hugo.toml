@@ -1,0 +1,10 @@
+baseURL = 'https://pdjamez.github.io/thinking-in-hex/'
+locale = 'en-gb'
+title = 'Thinking in Hex'
+timeZone = 'Europe/London'
+enableRobotsTXT = true
+[params]
+  description = 'Essays on engineering intelligence.'
+[permalinks]
+  [permalinks.page]
+    essays = '/essays/:slug/'

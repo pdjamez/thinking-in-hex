@@ -1,0 +1,15 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="eyebrow"><span class="status"></span> JOURNAL / TRANSMISSION 001</div>
+  <h1>Engineering<br><span>intelligence.</span></h1>
+  <p class="lede">Essays about agents, software and the systems that make AI work.</p>
+  <div class="rule"><span>01 / READ THE SIGNAL</span><span>0x01</span></div>
+</section>
+<section class="archive" aria-labelledby="latest">
+  <div class="section-title"><h2 id="latest">Latest essays</h2><a href="{{ "essays/" | relURL }}">View archive →</a></div>
+  {{ $essays := where site.RegularPages "Section" "essays" }}
+  {{ range $essays.ByDate.Reverse }}{{ partial "essay-row.html" . }}{{ else }}
+    <p class="empty">The journal is open. The first transmission is forthcoming.</p>
+  {{ end }}
+</section>
+{{ end }}

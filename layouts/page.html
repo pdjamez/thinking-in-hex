@@ -1,0 +1,12 @@
+{{ define "main" }}
+<article class="article">
+  <header class="article-header">
+  <p class="eyebrow">{{ if eq .Section "essays" }}ESSAY · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time> · {{ .ReadingTime }} MIN READ{{ else }}JOURNAL / INFORMATION{{ end }}</p>
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+  {{ with .GetTerms "tags" }}<ul class="tag-list">{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul>{{ end }}
+  </header>
+  <div class="prose">{{ .Content }}</div>
+  {{ if eq .Section "essays" }}<a class="back-link" href="{{ "essays/" | relURL }}">← All essays</a>{{ end }}
+</article>
+{{ end }}
