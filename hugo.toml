@@ -1,4 +1,4 @@
-baseURL = 'https://pdjamez.github.io/thinking-in-hex/'
+baseURL = 'https://thinkinginhex.com/'
 locale = 'en-gb'
 title = 'Thinking in Hex'
 timeZone = 'Europe/London'
